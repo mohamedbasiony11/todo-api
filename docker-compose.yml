@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5890:5890"
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+    depends_on:
+      - mongo
+    restart: on-failure
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
