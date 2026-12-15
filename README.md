@@ -61,6 +61,14 @@ node app
 
 The server starts on `http://localhost:5890`.
 
+### Run with Docker
+
+```bash
+docker compose up --build
+```
+
+This starts the API and MongoDB together. No local Node.js or MongoDB needed.
+
 ## API Endpoints
 
 ### Auth
